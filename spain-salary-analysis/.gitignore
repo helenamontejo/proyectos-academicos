@@ -1,0 +1,7 @@
+# Data files are downloaded from the original sources, see README.md
+*.csv
+*.tab
+*.tsv
+*.html
+*.h5
+*.zip
