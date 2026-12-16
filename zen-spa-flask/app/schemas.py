@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 from typing import Optional
 
-# DTO de respuesta
+# Response DTO
 class MasajeDTO(BaseModel):
     id: int
     nombre: str
@@ -15,7 +15,7 @@ class MasajeDTO(BaseModel):
         from_attributes = True
 
 
-# DTO de creación
+# Creation DTO
 class MasajeCreateDTO(BaseModel):
     nombre: str
     duracion: int

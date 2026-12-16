@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 api_v1 = Blueprint('api_v1', __name__, url_prefix='/api/v1')
 
-# Caché de 10 minutos
+# 10-minute cache
 @cached(ttl=600, cache=SimpleMemoryCache)
 async def get_external_info(masaje_id: int):
     logger.info(f"Llamando API externa para masaje {masaje_id}")
@@ -30,7 +30,7 @@ async def get_external_info(masaje_id: int):
     logger.warning(f"No se pudo obtener info externa para {masaje_id}")
     return {}
 
-# GET todos
+# GET all
 @api_v1.route('/masajes', methods=['GET'])
 def get_masajes():
     logger.info("GET /masajes")
@@ -45,7 +45,7 @@ def get_masajes():
         logger.error(f"Error en GET /masajes: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
-# GET por ID
+# GET by ID
 @api_v1.route('/masajes/<int:id>', methods=['GET'])
 def get_masaje(id):
     logger.info(f"GET /masajes/{id}")

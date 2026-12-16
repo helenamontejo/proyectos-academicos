@@ -4,12 +4,12 @@ from app.models.user import User
 from app.models.masaje import Masaje
 
 with app.app_context():
-    # Vaciar tablas si quieres empezar limpio
+    # Empty the tables to start clean
     db.drop_all()
     db.create_all()
 
     # ==========================
-    # Crear usuarios de ejemplo
+    # Create sample users
     # ==========================
     user1 = User(username="admin", email="admin@example.com", role="admin")
     user1.set_password("admin123")
@@ -24,7 +24,7 @@ with app.app_context():
     db.session.commit()
 
     # ==========================
-    # Crear masajes de ejemplo
+    # Create sample massages
     # ==========================
     masajes = [
         Masaje(
@@ -32,7 +32,7 @@ with app.app_context():
             duracion=60,
             precio=110,
             individual=False,
-            filename=None,  # sin imagen
+            filename=None,  # no image
             user_id=user1.id
         ),
         Masaje(

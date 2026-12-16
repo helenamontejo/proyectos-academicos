@@ -1,4 +1,4 @@
-"""crear tablas usuarios y masajes
+"""create users and massages tables
 
 Revision ID: 4713ca0a94ac
 Revises: 

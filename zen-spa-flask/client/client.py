@@ -33,7 +33,7 @@ async def main():
         masaje_creado = resp.json()
         masaje_id = masaje_creado.get("id")
 
-        #GET por ID
+        #GET by ID
         print("\n--- OBTENER MASAJE ---")
         resp = await client.get(f"{BASE_URL}/{masaje_id}")
         print(resp.json())

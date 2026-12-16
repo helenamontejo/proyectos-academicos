@@ -4,7 +4,7 @@ from .. import db
 
 usuarios_bp = Blueprint("usuarios", __name__, url_prefix="/usuarios")
 
-# Middleware: cargar usuario automáticamente
+# Middleware: load the user automatically
 @usuarios_bp.url_value_preprocessor
 def cargar_usuario(endpoint, values):
     if values and "id" in values:
@@ -12,24 +12,24 @@ def cargar_usuario(endpoint, values):
     else:
         g.usuario = None
 
-# Listar usuarios
+# List users
 @usuarios_bp.route("/")
 def listar():
     usuarios = User.query.all()
     return render_template("usuarios/list.html", usuarios=usuarios)
 
-# Formulario nuevo
+# New item form
 @usuarios_bp.route("/new")
 def nuevo():
     return render_template("usuarios/new.html")
 
-# Crear usuario
+# Create user
 @usuarios_bp.route("/", methods=["POST"])
 def crear():
     username = request.form.get("username")
     email = request.form.get("email")
     password = request.form.get("password")
-    role = request.form.get("role", "user")  # por defecto 'user' si no se indica
+    role = request.form.get("role", "user")  # 'user' by default
 
     if not username or not email or not password:
         flash("Debe completar todos los campos obligatorios.", "error")
@@ -39,7 +39,7 @@ def crear():
         flash("Ya existe un usuario con ese email.", "error")
         return redirect("/usuarios/new")
 
-    # Crear usuario y asignar hash de contraseña
+    # Create user and set the password hash
     usuario = User(username=username, email=email, role=role)
     usuario.set_password(password)
 
@@ -48,21 +48,21 @@ def crear():
     flash("Usuario creado correctamente", "success")
     return redirect("/usuarios/")
 
-# Ver detalle
+# Show details
 @usuarios_bp.route("/<string:id>")
 def mostrar(id):
     if not g.usuario:
         return "Usuario no encontrado", 404
     return render_template("usuarios/show.html", usuario=g.usuario)
 
-# Formulario editar
+# Edit form
 @usuarios_bp.route("/<string:id>/edit")
 def editar(id):
     if not g.usuario:
         return "Usuario no encontrado", 404
     return render_template("usuarios/edit.html", usuario=g.usuario)
 
-# Actualizar usuario
+# Update user
 @usuarios_bp.route("/<string:id>/edit", methods=["POST"])
 def actualizar(id):
     if not g.usuario:
@@ -94,7 +94,7 @@ def actualizar(id):
     flash("Usuario actualizado correctamente", "success")
     return redirect("/usuarios/")
 
-# Eliminar usuario
+# Delete user
 @usuarios_bp.route("/<string:id>/delete", methods=["POST"])
 def eliminar(id):
     if g.usuario:

@@ -1,53 +1,53 @@
 # Zen Spa
 
-Aplicación web en Flask para gestionar los masajes de un spa y sus usuarios, con una API REST documentada. Es el proyecto de la asignatura Tecnologías Web, hecho a lo largo de cinco entregas en marzo de 2026.
+Flask web application to manage the massages of a spa and its users, with a documented REST API. Web technologies coursework, built in five stages in March 2026. The user interface and the API messages are in Spanish.
 
-## Qué hace
-- CRUD de masajes (nombre, duración, precio, si es individual y una imagen opcional) con validaciones de los datos.
-- CRUD de usuarios.
-- Registro, inicio y cierre de sesión. Las contraseñas se guardan con hash.
-- Dos roles: cada usuario ve y gestiona sus propios masajes, y el administrador ve todos.
-- Filtros de búsqueda de masajes por nombre y por rango de precio (ver `docs/rutas.md`).
-- API REST en `/api/v1/masajes` (GET, POST, PUT y DELETE) con validación de datos mediante Pydantic y documentación Swagger en `/apidocs/`.
-- Cada masaje consultado por la API se enriquece con datos de una API externa (`dummyjson.com`), de forma asíncrona y con caché de 10 minutos.
-- Cliente de prueba de la API en `client/client.py`.
+## Features
+- CRUD of massages (name, duration, price, whether it is individual and an optional image) with data validation.
+- CRUD of users.
+- Sign up, log in and log out. Passwords are stored hashed.
+- Two roles: each user sees and manages their own massages, and the administrator sees all of them.
+- Search filters for massages by name and price range (see `docs/routes.md`).
+- REST API at `/api/v1/masajes` (GET, POST, PUT and DELETE) with data validation through Pydantic and Swagger documentation at `/apidocs/`.
+- Each massage requested through the API is enriched with data from an external API (`dummyjson.com`), asynchronously and with a 10-minute cache.
+- API test client in `client/client.py`.
 
-## Tecnologías
-Flask, Jinja2, SQLAlchemy y Flask-Migrate (Alembic) con MySQL 8.0, Pydantic, Flasgger (Swagger/OpenAPI), `httpx` y `aiocache`. Las dependencias están en `requirements.txt`.
+## Technologies
+Flask, Jinja2, SQLAlchemy and Flask-Migrate (Alembic) with MySQL 8.0, Pydantic, Flasgger (Swagger/OpenAPI), `httpx` and `aiocache`. Dependencies are listed in `requirements.txt`.
 
-## Cómo ejecutarlo
-1. Crea un entorno virtual e instala las dependencias:
+## How to run
+1. Create a virtual environment and install the dependencies:
 
        python -m venv venv
-       source venv/bin/activate        # en Windows: venv\Scripts\activate
+       source venv/bin/activate        # on Windows: venv\Scripts\activate
        pip install -r requirements.txt
 
-2. Define la conexión a tu MySQL y una clave secreta (ver `.env.example`):
+2. Set the connection to your MySQL and a secret key (see `.env.example`):
 
        export DATABASE_URL="mysql+mysqlconnector://USUARIO:CONTRASENA@localhost/zen_spa"
-       export SECRET_KEY="una-clave-propia"
+       export SECRET_KEY="your-own-key"
 
-   La aplicación crea la base de datos `zen_spa` si no existe.
-3. Desde esta carpeta, carga los datos de ejemplo (borra las tablas y las recrea) y arranca la app:
+   The application creates the `zen_spa` database if it does not exist.
+3. From this folder, load the sample data (it drops and recreates the tables) and start the app:
 
        python -m app.seed
        flask --app app run
 
-   También se puede arrancar con `python -m app.app`. La web está en http://127.0.0.1:5000 y la documentación de la API en http://127.0.0.1:5000/apidocs/.
+   It can also be started with `python -m app.app`. The website is at http://127.0.0.1:5000 and the API documentation at http://127.0.0.1:5000/apidocs/.
 
-La migración de Alembic que crea las tablas está en `app/migrations/`. Como alternativa a `python -m app.seed`, se puede aplicar con `flask --app app db upgrade -d app/migrations`.
+The Alembic migration that creates the tables is in `app/migrations/`. As an alternative to `python -m app.seed`, it can be applied with `flask --app app db upgrade -d app/migrations`.
 
-Los usuarios de ejemplo son solo para desarrollo: `admin` / `admin123`, `marta` / `marta123` y `pablo` / `pablo123`.
+The sample users are for development only: `admin` / `admin123`, `marta` / `marta123` and `pablo` / `pablo123`.
 
-## Evolución del proyecto
-1. **Entrega 1:** páginas estáticas en HTML y CSS (Flexbox, Grid, formularios y etiquetas semánticas).
-2. **Entrega 2:** CRUD de masajes y usuarios con los datos en memoria, filtros de búsqueda y documentación de las rutas RESTful. Para generar ids busqué el mayor y le sumé 1, porque usar el tamaño de la lista daba ids repetidos.
-3. **Entrega 3:** subida de imágenes, validaciones con mensajes de error, estilos CSS propios y fuentes.
-4. **Entrega 4:** los datos pasan a una base de datos MySQL con migraciones, y se añaden registro, inicio de sesión, roles y contraseñas con hash.
-5. **Entrega 5 (esta versión):** API REST con validación, documentación Swagger, consulta asíncrona a una API externa con caché, logging y cliente de prueba.
+## How the project evolved
+1. **Stage 1:** static pages in HTML and CSS (Flexbox, Grid, forms and semantic tags).
+2. **Stage 2:** CRUD of massages and users with in-memory data, search filters and documentation of the RESTful routes. To generate ids I looked for the largest one and added 1, because using the size of the list produced repeated ids.
+3. **Stage 3:** image upload, validation with error messages, own CSS styles and fonts.
+4. **Stage 4:** data moves to a MySQL database with migrations, and sign up, log in, roles and hashed passwords are added.
+5. **Stage 5 (this version):** REST API with validation, Swagger documentation, asynchronous calls to an external API with cache, logging and a test client.
 
-## Imágenes
-Solo se incluye `logo.png`, que es propio. Las fotos de la web (portada, "sobre nosotros" y fondo de cabecera) no se incluyen. Para verlas, añade tus imágenes en `app/public/images/` con estos nombres: `spa-header1.jpg`, `spa1.jpg`, `spa2.jpg`, `spa3.jpg`, `masaje1.jpg`, `masaje2.jpg`, `masaje3.jpg` y `relajacion1.jpg`.
+## Images
+Only `logo.png` is included, which is my own. The photos of the website (home page, "about us" and header background) are not included. To see them, add your images to `app/public/images/` with these names: `spa-header1.jpg`, `spa1.jpg`, `spa2.jpg`, `spa3.jpg`, `masaje1.jpg`, `masaje2.jpg`, `masaje3.jpg` and `relajacion1.jpg`.
 
-## Autoría
+## Author
 Helena Montejo.
