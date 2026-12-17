@@ -26,7 +26,7 @@ def save_file():
 
     # Validate extension
     if not allowed_file(file.filename):
-        flash("Formato no permitido.", "error")
+        flash("Format not allowed.", "error")
         return None
 
     # Validate size
@@ -35,7 +35,7 @@ def save_file():
     file.seek(0)
 
     if size > MAX_FILE_SIZE:
-        flash("La imagen supera los 5MB.", "error")
+        flash("The image is larger than 5MB.", "error")
         return None
 
     # Generate UUID name

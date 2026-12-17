@@ -41,7 +41,7 @@ def listar():
 @masajes_bp.route("/new")
 def nuevo():
     if not session.get("user_id"):
-        flash("Debes iniciar sesión", "error")
+        flash("You must log in", "error")
         return redirect("/auth/login")
     return render_template("masajes/new.html")
 
@@ -49,7 +49,7 @@ def nuevo():
 @masajes_bp.route("/", methods=["POST"])
 def crear():
     if not session.get("user_id"):
-        flash("Debes iniciar sesión", "error")
+        flash("You must log in", "error")
         return redirect("/auth/login")
 
     nombre = request.form.get("nombre").strip()
@@ -73,14 +73,14 @@ def crear():
 
     db.session.add(nuevo)
     db.session.commit()
-    flash("Masaje creado correctamente", "success")
+    flash("Massage created successfully", "success")
     return redirect("/masajes/")
 
 # Show details
 @masajes_bp.route("/<int:id>")
 def mostrar(id):
     if not g.masaje:
-        return "Masaje no encontrado", 404
+        return "Massage not found", 404
 
     # RBAC: a regular user can only see their own massages
     if session.get("role") != "admin" and g.masaje.user_id != session.get("user_id"):
@@ -92,7 +92,7 @@ def mostrar(id):
 @masajes_bp.route("/<int:id>/edit")
 def editar(id):
     if not g.masaje:
-        flash("Masaje no encontrado", "error")
+        flash("Massage not found", "error")
         return redirect("/masajes/")
 
     # RBAC: a regular user can only edit their own massages
@@ -105,7 +105,7 @@ def editar(id):
 @masajes_bp.route("/<int:id>/edit", methods=["POST"])
 def actualizar(id):
     if not g.masaje:
-        flash("Masaje no encontrado", "error")
+        flash("Massage not found", "error")
         return redirect("/masajes/")
 
     # RBAC
@@ -126,14 +126,14 @@ def actualizar(id):
         g.masaje.filename = filename
 
     db.session.commit()
-    flash("Masaje actualizado correctamente", "success")
+    flash("Massage updated successfully", "success")
     return redirect("/masajes/")
 
 # Delete massage
 @masajes_bp.route("/<int:id>/delete", methods=["POST"])
 def eliminar(id):
     if not g.masaje:
-        flash("Masaje no encontrado", "error")
+        flash("Massage not found", "error")
         return redirect("/masajes/")
 
     # RBAC
@@ -143,5 +143,5 @@ def eliminar(id):
     delete_file(g.masaje.filename)
     db.session.delete(g.masaje)
     db.session.commit()
-    flash("Masaje eliminado correctamente", "success")
+    flash("Massage deleted successfully", "success")
     return redirect("/masajes/")

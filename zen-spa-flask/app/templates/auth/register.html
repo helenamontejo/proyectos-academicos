@@ -1,27 +1,27 @@
 {% extends "layout.html" %}
 
-{% block title %}Zen Spa - Registro{% endblock %}
+{% block title %}Zen Spa - Sign up{% endblock %}
 
 {% block content %}
 <section class="contenido">
-  <h2>Registro de usuario</h2>
+  <h2>User sign up</h2>
 
   <form method="post" action="/auth/register" class="form-login">
-    <label>Nombre de usuario</label>
-    <input type="text" name="username" placeholder="Tu nombre" required>
+    <label>Username</label>
+    <input type="text" name="username" placeholder="Your name" required>
 
     <label>Email</label>
-    <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+    <input type="email" name="email" placeholder="you@example.com" required>
 
-    <label>Contraseña</label>
-    <input type="password" name="password" placeholder="Contraseña" required>
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Password" required>
 
-    <label>Repetir contraseña</label>
-    <input type="password" name="password2" placeholder="Repite la contraseña" required>
+    <label>Repeat password</label>
+    <input type="password" name="password2" placeholder="Repeat the password" required>
 
-    <button type="submit">Registrarse</button>
+    <button type="submit">Sign up</button>
   </form>
 
-  <p class="centrado">¿Ya tienes cuenta? <a href="/auth/login">Inicia sesión aquí</a></p>
+  <p class="centrado">Already have an account? <a href="/auth/login">Log in here</a></p>
 </section>
 {% endblock %}

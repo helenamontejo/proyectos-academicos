@@ -32,11 +32,11 @@ def crear():
     role = request.form.get("role", "user")  # 'user' by default
 
     if not username or not email or not password:
-        flash("Debe completar todos los campos obligatorios.", "error")
+        flash("Please fill in all required fields.", "error")
         return redirect("/usuarios/new")
 
     if User.query.filter_by(email=email).first():
-        flash("Ya existe un usuario con ese email.", "error")
+        flash("A user with that email already exists.", "error")
         return redirect("/usuarios/new")
 
     # Create user and set the password hash
@@ -45,28 +45,28 @@ def crear():
 
     db.session.add(usuario)
     db.session.commit()
-    flash("Usuario creado correctamente", "success")
+    flash("User created successfully", "success")
     return redirect("/usuarios/")
 
 # Show details
 @usuarios_bp.route("/<string:id>")
 def mostrar(id):
     if not g.usuario:
-        return "Usuario no encontrado", 404
+        return "User not found", 404
     return render_template("usuarios/show.html", usuario=g.usuario)
 
 # Edit form
 @usuarios_bp.route("/<string:id>/edit")
 def editar(id):
     if not g.usuario:
-        return "Usuario no encontrado", 404
+        return "User not found", 404
     return render_template("usuarios/edit.html", usuario=g.usuario)
 
 # Update user
 @usuarios_bp.route("/<string:id>/edit", methods=["POST"])
 def actualizar(id):
     if not g.usuario:
-        flash("Usuario no encontrado", "error")
+        flash("User not found", "error")
         return redirect("/usuarios/")
 
     username = request.form.get("username")
@@ -75,12 +75,12 @@ def actualizar(id):
     role = request.form.get("role", "user")
 
     if not username or not email:
-        flash("Username y email son obligatorios.", "error")
+        flash("Username and email are required.", "error")
         return redirect(f"/usuarios/{id}/edit")
 
     otro = User.query.filter_by(email=email).first()
     if otro and otro.id != g.usuario.id:
-        flash("Ya existe un usuario con ese email.", "error")
+        flash("A user with that email already exists.", "error")
         return redirect(f"/usuarios/{id}/edit")
 
     g.usuario.username = username
@@ -91,7 +91,7 @@ def actualizar(id):
         g.usuario.set_password(password)
 
     db.session.commit()
-    flash("Usuario actualizado correctamente", "success")
+    flash("User updated successfully", "success")
     return redirect("/usuarios/")
 
 # Delete user
@@ -100,5 +100,5 @@ def eliminar(id):
     if g.usuario:
         db.session.delete(g.usuario)
         db.session.commit()
-        flash("Usuario eliminado correctamente", "success")
+        flash("User deleted successfully", "success")
     return redirect("/usuarios/")

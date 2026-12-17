@@ -21,10 +21,10 @@ def login():
     if user and user.check_password(password):
         session["user_id"] = user.id
         session["role"] = user.role
-        flash("Login correcto", "success")
+        flash("Logged in", "success")
         return redirect("/masajes/")
     else:
-        flash("Email o contraseña incorrectos", "error")
+        flash("Wrong email or password", "error")
         return redirect("/auth/login")
 
 
@@ -32,7 +32,7 @@ def login():
 @auth_bp.route("/logout")
 def logout():
     session.clear()
-    flash("Sesión cerrada", "success")
+    flash("Logged out", "success")
     return redirect("/")
 
 
@@ -49,7 +49,7 @@ def register():
     password = request.form.get("password")
 
     if User.query.filter_by(email=email).first():
-        flash("Ya existe un usuario con ese email", "error")
+        flash("A user with that email already exists", "error")
         return redirect("/auth/register")
 
     user = User(username=username, email=email)
@@ -58,5 +58,5 @@ def register():
     db.session.add(user)
     db.session.commit()
 
-    flash("Usuario creado", "success")
+    flash("User created", "success")
     return redirect("/auth/login")

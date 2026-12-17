@@ -58,7 +58,7 @@ void app_main(void)
     //     end_time=esp_timer_get_time();
     //     if(end_time-init_time>tiempo_ejecucion){
     //         tiempo_ejecucion=end_time-init_time;
-    //         printf("Tiempo de ejecucion max C: %llu us\n", tiempo_ejecucion);
+    //         printf("Max execution time C: %llu us\n", tiempo_ejecucion);
     //     }
     //     vTaskDelayUntil(&next, pdMS_TO_TICKS(100)); //100 ms wait
     // }

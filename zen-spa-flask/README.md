@@ -1,6 +1,6 @@
 # Zen Spa
 
-Flask web application to manage the massages of a spa and its users, with a documented REST API. Web technologies coursework, built in five stages in March 2026. The user interface and the API messages are in Spanish.
+Flask web application to manage the massages of a spa and its users, with a documented REST API. Web technologies coursework, built in five stages in March 2026. Some code identifiers, routes and database fields are in Spanish.
 
 ## Features
 - CRUD of massages (name, duration, price, whether it is individual and an optional image) with data validation.
@@ -24,7 +24,7 @@ Flask, Jinja2, SQLAlchemy and Flask-Migrate (Alembic) with MySQL 8.0, Pydantic, 
 
 2. Set the connection to your MySQL and a secret key (see `.env.example`):
 
-       export DATABASE_URL="mysql+mysqlconnector://USUARIO:CONTRASENA@localhost/zen_spa"
+       export DATABASE_URL="mysql+mysqlconnector://USER:PASSWORD@localhost/zen_spa"
        export SECRET_KEY="your-own-key"
 
    The application creates the `zen_spa` database if it does not exist.

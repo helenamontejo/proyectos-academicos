@@ -15,10 +15,10 @@ from .blueprints.api_v1 import api_v1
 def create_app():
     app = Flask(__name__, static_folder="public", static_url_path="/public")
 
-    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "cambia-esta-clave-en-desarrollo")
+    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-key-in-development")
     app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
         "DATABASE_URL",
-        "mysql+mysqlconnector://USUARIO:CONTRASENA@localhost/zen_spa",
+        "mysql+mysqlconnector://USER:PASSWORD@localhost/zen_spa",
     )
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 

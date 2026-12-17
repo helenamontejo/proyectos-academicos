@@ -4,18 +4,18 @@
 
 {% block content %}
 <section class="contenido">
-  <h2>Iniciar sesión</h2>
+  <h2>Log in</h2>
 
   <form method="post" action="/auth/login" class="form-login">
     <label>Email</label>
-    <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+    <input type="email" name="email" placeholder="you@example.com" required>
 
-    <label>Contraseña</label>
-    <input type="password" name="password" placeholder="Contraseña" required>
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Password" required>
 
-    <button type="submit">Iniciar sesión</button>
+    <button type="submit">Log in</button>
   </form>
 
-  <p class="centrado">¿No tienes cuenta? <a href="/auth/register">Regístrate aquí</a></p>
+  <p class="centrado">No account yet? <a href="/auth/register">Sign up here</a></p>
 </section>
 {% endblock %}

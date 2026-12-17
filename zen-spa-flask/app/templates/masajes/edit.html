@@ -1,28 +1,28 @@
 {% extends "layout.html" %}
 
-{% block title %}Zen Spa - Editar masaje{% endblock %}
+{% block title %}Zen Spa - Edit massage{% endblock %}
 
 {% block content %}
 <section class="contenido">
-  <h2>Editar masaje</h2>
+  <h2>Edit massage</h2>
 
   <form method="post" action="/masajes/{{ masaje.id }}/edit" enctype="multipart/form-data">
-    <label>Nombre</label>
+    <label>Name</label>
     <input type="text" name="nombre" value="{{ masaje.nombre }}" required>
 
-    <label>Duración (minutos)</label>
+    <label>Duration (minutes)</label>
     <input type="number" name="duracion" value="{{ masaje.duracion }}" required min="1">
 
-    <label>Precio (€)</label>
+    <label>Price (€)</label>
     <input type="number" name="precio" value="{{ masaje.precio }}" required min="0">
 
     <label>Individual</label>
     <input type="checkbox" name="individual" {% if masaje.individual %}checked{% endif %}>
 
-    <label>Imagen (dejar en blanco para no cambiar)</label>
+    <label>Image (leave blank to keep the current one)</label>
     <input type="file" name="image">
 
-    <button type="submit">Actualizar</button>
+    <button type="submit">Update</button>
   </form>
 </section>
 {% endblock %}

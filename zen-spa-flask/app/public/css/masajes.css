@@ -1,4 +1,4 @@
-/* GALERÍA GRID */
+/* GRID GALLERY */
 .galeria-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -19,7 +19,7 @@
     transform: scale(1.05);
 }
 
-/* TABLAS */
+/* TABLES */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -49,7 +49,7 @@ a.nombre-usuario:hover {
     text-decoration: underline;
 }
 
-/* FILTROS */
+/* FILTERS */
 .filtros input,
 .filtros select {
     width: 220px;
@@ -60,7 +60,7 @@ a.nombre-usuario:hover {
     box-sizing: border-box;
 }
 
-/* DETALLE MASAJE */
+/* MASSAGE DETAILS */
 .detalle-masaje-centrado {
     display: flex;
     flex-direction: column;

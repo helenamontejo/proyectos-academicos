@@ -1,28 +1,28 @@
 {% extends "layout.html" %}
 
-{% block title %}Zen Spa - Nuevo masaje{% endblock %}
+{% block title %}Zen Spa - New massage{% endblock %}
 
 {% block content %}
 <section class="contenido">
-  <h2>Crear masaje</h2>
+  <h2>Create massage</h2>
 
   <form method="post" action="/masajes/" enctype="multipart/form-data">
-    <label>Nombre</label>
+    <label>Name</label>
     <input type="text" name="nombre" required>
 
-    <label>Duración (minutos)</label>
+    <label>Duration (minutes)</label>
     <input type="number" name="duracion" required min="1">
 
-    <label>Precio (€)</label>
+    <label>Price (€)</label>
     <input type="number" name="precio" required min="0">
 
     <label>Individual</label>
     <input type="checkbox" name="individual">
 
-    <label>Imagen</label>
+    <label>Image</label>
     <input type="file" name="image">
 
-    <button type="submit">Crear</button>
+    <button type="submit">Create</button>
   </form>
 </section>
 {% endblock %}

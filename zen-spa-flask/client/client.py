@@ -7,14 +7,14 @@ async def main():
     async with httpx.AsyncClient() as client:
 
         #GET
-        print("\n--- LISTANDO MASAJES ---")
+        print("\n--- LISTING MASSAGES ---")
         resp = await client.get(BASE_URL)
         print(resp.json())
 
         #POST
-        print("\n--- CREANDO MASAJE ---")
+        print("\n--- CREATING MASSAGE ---")
         nuevo = {
-            "nombre": "Masaje cliente",
+            "nombre": "Client massage",
             "duracion": 30,
             "precio": 50,
             "individual": True,
@@ -34,12 +34,12 @@ async def main():
         masaje_id = masaje_creado.get("id")
 
         #GET by ID
-        print("\n--- OBTENER MASAJE ---")
+        print("\n--- GETTING MASSAGE ---")
         resp = await client.get(f"{BASE_URL}/{masaje_id}")
         print(resp.json())
 
         #DELETE
-        print("\n--- ELIMINANDO MASAJE ---")
+        print("\n--- DELETING MASSAGE ---")
         resp = await client.delete(f"{BASE_URL}/{masaje_id}")
         print(resp.json())
 

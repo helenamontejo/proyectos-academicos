@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Zen Spa</title>
@@ -15,7 +15,7 @@
 
 <header>
   <h1>Zen Spa</h1>
-  <h2>Masajes y bienestar</h2>
+  <h2>Massages and wellbeing</h2>
 </header>
 
 <nav id="menu-principal">
@@ -25,19 +25,19 @@
         <img src="/public/images/logo.png" alt="Zen Spa Logo" class="logo">
       </a>
     </li>
-    <li><a href="/">Inicio</a></li>
-    <li><a href="/about">Sobre nosotros</a></li>
-    <li><a href="/masajes">Masajes</a></li>
+    <li><a href="/">Home</a></li>
+    <li><a href="/about">About us</a></li>
+    <li><a href="/masajes">Massages</a></li>
 
     {% if session.get("user_id") %}
-        <li><a href="/masajes/new">Nuevo masaje</a></li>
+        <li><a href="/masajes/new">New massage</a></li>
         {% if session.get("role") == "admin" %}
-            <li><a href="/usuarios">Usuarios</a></li>
+            <li><a href="/usuarios">Users</a></li>
         {% endif %}
-        <li><a href="/auth/logout">Cerrar sesión</a></li>
+        <li><a href="/auth/logout">Log out</a></li>
     {% else %}
         <li><a href="/auth/login">Login</a></li>
-        <li><a href="/auth/register">Registrarse</a></li>
+        <li><a href="/auth/register">Sign up</a></li>
     {% endif %}
 
   </ul>

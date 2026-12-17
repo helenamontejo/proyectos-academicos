@@ -1,43 +1,43 @@
 {% extends "layout.html" %}
 
-{% block title %}Zen Spa - Lista de masajes{% endblock %}
+{% block title %}Zen Spa - List of massages{% endblock %}
 
 {% block content %}
 <section class="contenido">
-  <h2>Lista de masajes</h2>
+  <h2>List of massages</h2>
 
-  <!-- FORMULARIO DE FILTRO -->
+  <!-- FILTER FORM -->
   <form method="get" action="/masajes" class="filtros">
     <input 
       type="text"
       name="nombre"
-      placeholder="Buscar nombre"
+      placeholder="Search by name"
       value="{{ request.args.get('nombre','') }}"
     >
 
     <select name="precio">
-      <option value="">Todos los precios</option>
-      <option value="menor100" {% if request.args.get('precio')=="menor100" %}selected{% endif %}>Menor de 100€</option>
-      <option value="entre100y120" {% if request.args.get('precio')=="entre100y120" %}selected{% endif %}>Entre 100€ y 120€</option>
-      <option value="mayor120" {% if request.args.get('precio')=="mayor120" %}selected{% endif %}>Mayor de 120€</option>
+      <option value="">All prices</option>
+      <option value="menor100" {% if request.args.get('precio')=="menor100" %}selected{% endif %}>Under 100€</option>
+      <option value="entre100y120" {% if request.args.get('precio')=="entre100y120" %}selected{% endif %}>Between 100€ and 120€</option>
+      <option value="mayor120" {% if request.args.get('precio')=="mayor120" %}selected{% endif %}>Over 120€</option>
     </select>
 
-    <button type="submit">Filtrar</button>
+    <button type="submit">Filter</button>
   </form>
 
   {% if masajes|length == 0 %}
-    <p>No se encontraron masajes con esos filtros.</p>
+    <p>No massages match those filters.</p>
   {% endif %}
 
   <table>
     <tr>
-      <th>Imagen</th>
-      <th>Nombre</th>
-      <th>Duración</th>
-      <th>Precio</th>
+      <th>Image</th>
+      <th>Name</th>
+      <th>Duration</th>
+      <th>Price</th>
       <th>Individual</th>
-      <th>Usuario</th>
-      <th>Acciones</th>
+      <th>User</th>
+      <th>Actions</th>
     </tr>
 
     {% for masaje in masajes %}
@@ -45,7 +45,7 @@
       <td>
         {% if masaje.filename %}
           <img src="{{ url_for('assets', filename='thumbnails/' + masaje.filename) }}"
-               alt="Foto"
+               alt="Photo"
                width="80"
                style="border-radius:10px;">
         {% endif %}
@@ -58,15 +58,15 @@
       </td>
       <td>{{ masaje.duracion }}</td>
       <td>{{ masaje.precio }}€</td>
-      <td>{{ "Sí" if masaje.individual else "No" }}</td>
+      <td>{{ "Yes" if masaje.individual else "No" }}</td>
       <td>{{ masaje.user.username }}</td>
 
       <td>
         {% if session.get("user_id") and (session.get("role") == "admin" or masaje.user_id == session.get("user_id")) %}
-          <a href="/masajes/{{ masaje.id }}/edit" class="button">Editar</a>
+          <a href="/masajes/{{ masaje.id }}/edit" class="button">Edit</a>
 
           <form action="/masajes/{{ masaje.id }}/delete" method="post" style="display:inline;">
-            <button type="submit">Eliminar</button>
+            <button type="submit">Delete</button>
           </form>
         {% endif %}
       </td>
@@ -76,7 +76,7 @@
 
   <div class="centrado">
     {% if session.get("user_id") %}
-      <a href="/masajes/new" class="button">Nuevo masaje</a>
+      <a href="/masajes/new" class="button">New massage</a>
     {% endif %}
   </div>
 

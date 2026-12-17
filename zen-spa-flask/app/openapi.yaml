@@ -9,17 +9,17 @@ basePath: /
 paths:
   /api/v1/masajes:
     get:
-      summary: Obtener todos los masajes
+      summary: Get all massages
       responses:
         200:
-          description: Lista de masajes
+          description: List of massages
           schema:
             type: array
             items:
               $ref: '#/definitions/Masaje'
 
     post:
-      summary: Crear un masaje
+      summary: Create a massage
       parameters:
         - in: body
           name: body
@@ -28,11 +28,11 @@ paths:
             $ref: '#/definitions/MasajeInput'
       responses:
         201:
-          description: Masaje creado
+          description: Massage created
 
   /api/v1/masajes/{id}:
     get:
-      summary: Obtener masaje por ID
+      summary: Get a massage by ID
       parameters:
         - name: id
           in: path
@@ -40,12 +40,12 @@ paths:
           type: integer
       responses:
         200:
-          description: Masaje encontrado
+          description: Massage found
           schema:
             $ref: '#/definitions/Masaje'
 
     put:
-      summary: Actualizar masaje
+      summary: Update a massage
       parameters:
         - name: id
           in: path
@@ -58,10 +58,10 @@ paths:
             $ref: '#/definitions/MasajeInput'
       responses:
         200:
-          description: Masaje actualizado
+          description: Massage updated
 
     delete:
-      summary: Eliminar masaje
+      summary: Delete a massage
       parameters:
         - name: id
           in: path
@@ -69,7 +69,7 @@ paths:
           type: integer
       responses:
         200:
-          description: Eliminado
+          description: Deleted
 
 definitions:
   Masaje:

@@ -28,7 +28,7 @@ with app.app_context():
     # ==========================
     masajes = [
         Masaje(
-            nombre="Masaje relajante",
+            nombre="Relaxing massage",
             duracion=60,
             precio=110,
             individual=False,
@@ -36,7 +36,7 @@ with app.app_context():
             user_id=user1.id
         ),
         Masaje(
-            nombre="Masaje deportivo",
+            nombre="Sports massage",
             duracion=45,
             precio=80,
             individual=False,
@@ -44,7 +44,7 @@ with app.app_context():
             user_id=user2.id
         ),
         Masaje(
-            nombre="Masaje con piedras calientes",
+            nombre="Hot stone massage",
             duracion=75,
             precio=130,
             individual=True,
@@ -52,7 +52,7 @@ with app.app_context():
             user_id=user1.id
         ),
         Masaje(
-            nombre="Masaje aromaterapia",
+            nombre="Aromatherapy massage",
             duracion=50,
             precio=100,
             individual=False,
@@ -64,4 +64,4 @@ with app.app_context():
     db.session.add_all(masajes)
     db.session.commit()
 
-    print("Seeder ejecutado correctamente ✅")
+    print("Seeder ran successfully ✅")
