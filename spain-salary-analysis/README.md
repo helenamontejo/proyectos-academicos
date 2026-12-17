@@ -12,7 +12,7 @@ Coursework notebook, completed in December 2025 and revised in December 2026, go
 
 Salary charts use the 2022 survey and annual gross salaries. They describe the survey sample: the survey weights are not applied.
 
-Libraries: pandas (below version 3), NumPy, Matplotlib, seaborn, lxml.
+Libraries: pandas (below version 3), NumPy, Matplotlib, seaborn, lxml. Install them with `pip install -r requirements.txt`.
 
 ## Data
 
